@@ -8,7 +8,7 @@
     <Authors>KeelMatrix</Authors>
     <PackageId>KeelMatrix.JsonDrift</PackageId>
     <Description>Detect breaking or unsupported System.Text.Json contract changes from the serializer metadata your .NET app actually uses.</Description>
-    <PackageTags>system-text-json;json;contract;compatibility;schema-evolution;testing;ci;dotnet</PackageTags>
+    <PackageTags>system-text-json;json;contract;compatibility;schema-evolution;testing;ci;dotnet;keelmatrix-public-product;keelmatrix-primary</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

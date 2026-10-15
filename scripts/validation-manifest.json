@@ -16,6 +16,7 @@
     "symbol-package-gate-regressions",
     "package-consumer",
     "package-consumer-cache-regression",
+    "website-metadata",
     "manifest"
   ]
 }

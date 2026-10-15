@@ -12,6 +12,8 @@
 - `docs/initial-release-scope.md` records the initial-release scope and its evidence.
 - `scripts/validate.ps1` is the repository-controlled local CI-equivalent validation entry point.
 - `scripts/validation-manifest.json` is the fail-closed required-check manifest.
+- `keelmatrix.website.json` is the repository-owned package visibility and artifact-role source.
+- `scripts/validate-website-metadata.ps1` checks that packable package tags and repository metadata match that source.
 - `scripts/validate-release-version.ps1` is the release-only version, tag, and finalized changelog contract.
 
 
@@ -23,6 +25,7 @@ dotnet build KeelMatrix.JsonDrift.sln -c Release --no-restore
 dotnet run --project experiments/KeelMatrix.JsonDrift.RuleMatrix -c Release --no-build -- --matrix --verbose
 dotnet run --project experiments/KeelMatrix.JsonDrift.RuleMatrix -c Release --no-build -- --canonical artifacts/canonical
 dotnet test KeelMatrix.JsonDrift.sln -c Release --no-build
+pwsh scripts/validate-website-metadata.ps1
 pwsh scripts/validate.ps1
 $commit = (git rev-parse HEAD).Trim()
 pwsh scripts/test-changelog-contract.ps1
@@ -51,6 +54,9 @@ pwsh scripts/validate-release-version.ps1 -ExpectedVersion 0.1.1 -ExpectedCommit
 - Canonical contract documents are sorted by member name, LF-terminated, UTF-8 without a byte order mark, and
   free of timestamps, host paths, and process-specific values.
 - The experiment project is not packable and must stay that way.
+- Every packable package has one website visibility sentinel and one role sentinel that match
+  `keelmatrix.website.json`; each public product family has exactly one primary package.
+- Package project and repository URLs identify this public GitHub repository; the library remains a dependency package.
 - The product is `net8.0` only and exposes `ReaderBackward` only in this release.
 - Reads never create, update, or rewrite baselines; baseline mutation requires an explicit create/update call.
 

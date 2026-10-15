@@ -48,6 +48,7 @@ if ($LASTEXITCODE -ne 0 -or $expectedRepositoryCommit -notmatch '^[0-9a-fA-F]{40
 }
 $requiredIconPath = Join-Path $repoRoot 'icon.png'
 $consumerSmokeScript = Join-Path $PSScriptRoot 'consumer-smoke.ps1'
+$websiteMetadataScript = Join-Path $PSScriptRoot 'validate-website-metadata.ps1'
 $securityAuditTimeoutSeconds = 120
 $documentationLinks = @(
     'https://github.com/KeelMatrix/JsonDrift/blob/main/README.md',
@@ -835,6 +836,11 @@ Invoke-Check -Id 'release-workflow-contract' -Description 'tag-only release work
 Invoke-Check -Id 'changelog-version-regressions' -Description 'finalized, unfinalized, and mismatch release-version regressions' -Action {
     Invoke-NestedPwsh -NoProfile -File (Join-Path $PSScriptRoot 'test-changelog-contract.ps1')
     if ($LASTEXITCODE -ne 0) { throw "changelog contract regressions exited with code $LASTEXITCODE" }
+}
+
+Invoke-Check -Id 'website-metadata' -Description 'website catalog classification and package metadata contract' -Action {
+    Invoke-NestedPwsh -NoProfile -File $websiteMetadataScript
+    if ($LASTEXITCODE -ne 0) { throw "website metadata validation exited with code $LASTEXITCODE" }
 }
 
 $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
