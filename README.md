@@ -214,7 +214,7 @@ heartbeat signals; baseline creation alone is not an activation. JsonDrift sends
 payload. The shared client owns opt-out handling, event cadence and deduplication, identity, delivery, and
 best-effort failure handling. See [PRIVACY.md](PRIVACY.md) for the JsonDrift-specific boundary and shared policy.
 
-The runtime dependency graph is intentionally small: `System.Text.Json` `10.0.12` and
+The runtime dependency graph is intentionally small: `System.Text.Json` `10.0.16` and
 `KeelMatrix.Telemetry` `[0.1.1]`. The analyzer and SourceLink packages are build-only dependencies and do not
 flow to consumers.
 

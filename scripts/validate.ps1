@@ -479,7 +479,7 @@ function Assert-PackageArtifact {
             } | Sort-Object)
         $expectedRuntimeDependencies = @(
             'KeelMatrix.Telemetry|[0.1.1]',
-            'System.Text.Json|10.0.12'
+            'System.Text.Json|10.0.16'
         ) | Sort-Object
         if (-not [System.Linq.Enumerable]::SequenceEqual([string[]]$runtimeDependencies, [string[]]$expectedRuntimeDependencies)) {
             throw "runtime dependency graph is incorrect. Expected: $($expectedRuntimeDependencies -join ', '); actual: $($runtimeDependencies -join ', ')"
