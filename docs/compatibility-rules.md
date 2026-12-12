@@ -507,8 +507,8 @@ non-default value is not allowlisted and therefore fails closed. The inventory i
 | `UnmappedMemberHandling` | `RecordedAndCompared` | Recorded and compared; the options matrix proves an unallowlisted reader behavior fails closed. |
 | `WriteIndented` | `NonContractBearing` | Only changes whitespace formatting; it does not change JSON tokens or ReaderBackward losslessness. |
 
-The pinned 10.0.12 assembly reports assembly version `10.0.0.0`; the package and matrix use the pinned
-10.0.12 dependency. The matrix prints the loaded assembly identity and all 30 dispositions on every run.
+The matrix uses `System.Text.Json` 10.0.16 and prints the assembly version `10.0.0.0` and all 30 dispositions.
+The assembly version alone does not identify the patch. JsonDrift declares 10.0.16 as its NuGet minimum.
 
 ### Declared serialization attributes
 
@@ -799,7 +799,7 @@ dotnet run --project experiments/KeelMatrix.JsonDrift.RuleMatrix -c Release --no
 
 The experiment prints every check with its expected classification and the measured result, and exits with a
 non-zero code when any measurement disagrees with the recorded classification. The measurements recorded here
-were produced on .NET 8.0.31 with `System.Text.Json` 10.0.12 (assembly version 10.0.0.0). The committed
+were reproduced on .NET 8.0.34 with `System.Text.Json` 10.0.16 (assembly version 10.0.0.0). The committed
 validation workflow runs these measurements and the package-consumer gate on GitHub-hosted `windows-latest`,
 `ubuntu-latest`, and `macos-latest` for the pinned `net8.0` SDK/runtime combination. Other runtime and SDK
 combinations are outside the validated platform claim.

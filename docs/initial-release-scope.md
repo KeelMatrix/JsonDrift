@@ -91,9 +91,9 @@ runtime and SDK combinations remain outside the validated claim.
 
 Evidence:
 
-* Every measurement in the rule matrix was produced on `net8.0` with the `System.Text.Json` 10.0.12 package
-  (assembly version 10.0.0.0) running on .NET 8.0.31. No other target framework has been measured, so no
-  other target framework currently has a proven classification table.
+* The initial 0.1.0 measurements used `net8.0` with `System.Text.Json` 10.0.12 on .NET 8.0.31.
+  The [current measurements](compatibility-rules.md) use 10.0.16 on .NET 8.0.34.
+  Only `net8.0` has a measured classification table.
 * The metadata surface the rules depend on is available to `net8.0` through that package: `JsonTypeInfo.Kind`
   and `ElementType`, `JsonPropertyInfo.IsRequired`, `IsGetNullable`, `IsSetNullable`, and `IsExtensionData`,
   `JsonTypeInfo.PolymorphismOptions`, `JsonSerializerOptions.RespectNullableAnnotations`, and
@@ -122,7 +122,7 @@ The JSON-schema exporter is outside the first release scope.
 
 Evidence:
 
-* The exporter is available in the same package version the rule matrix uses:
+* The exporter was available in the package used for the initial measurements.
   `System.Text.Json.Schema.JsonSchemaExporter` exists in the `net8.0` asset of `System.Text.Json` 10.0.12, and
   `GetJsonSchemaAsNode` produces a general JSON Schema from the same `JsonTypeInfo` metadata. It would not add
   a package dependency, but it would add a second, version-coupled representation of the contract.

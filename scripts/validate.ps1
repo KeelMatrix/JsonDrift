@@ -478,7 +478,7 @@ function Assert-PackageArtifact {
                 "$($_.GetAttribute('id'))|$($_.GetAttribute('version'))"
             } | Sort-Object)
         $expectedRuntimeDependencies = @(
-            'KeelMatrix.Telemetry|[0.1.1]',
+            'KeelMatrix.Telemetry|[0.1.1, 0.2.0)',
             'System.Text.Json|10.0.16'
         ) | Sort-Object
         if (-not [System.Linq.Enumerable]::SequenceEqual([string[]]$runtimeDependencies, [string[]]$expectedRuntimeDependencies)) {
@@ -666,6 +666,7 @@ function Assert-PackageGateRejectsMutation {
     param(
         [Parameter(Mandatory = $true)][string]$PackagePath,
         [Parameter(Mandatory = $true)][string]$CaseName,
+        [string]$ExpectedFailurePattern,
         [Parameter(Mandatory = $true)][scriptblock]$Mutate
     )
 
@@ -687,6 +688,9 @@ function Assert-PackageGateRejectsMutation {
             Assert-PackageArtifact -PackagePath $copy
         }
         catch {
+            if ($ExpectedFailurePattern -and $_.Exception.Message -notmatch $ExpectedFailurePattern) {
+                throw
+            }
             $rejected = $true
             Write-Host "package-gate regression rejected: $CaseName"
             Write-Host "  $($_.Exception.Message)"
@@ -706,6 +710,21 @@ function Assert-PackageGateFailClosed {
 
     $corePathPrefix = 'package/services/metadata/core-properties/'
     $coreNamePattern = '^package/services/metadata/core-properties/(?:[0-9a-f]{32}|nuget)\.psmdcp$'
+
+    foreach ($case in @(
+        @{ Id = 'KeelMatrix.Telemetry'; Version = '[0.1.1]'; Name = 'exact-telemetry-pin' }
+        @{ Id = 'System.Text.Json'; Version = '10.0.15'; Name = 'lower-json-minimum' }
+    )) {
+        Assert-PackageGateRejectsMutation -PackagePath $PackagePath -CaseName $case.Name -ExpectedFailurePattern '^runtime dependency graph is incorrect' -Mutate {
+            param($archive)
+            $name = "$expectedPackageId.nuspec"
+            $bytes = Get-ZipEntryBytes -Archive $archive -Name $name
+            $nuspec = [xml][System.Text.Encoding]::UTF8.GetString($bytes).TrimStart([char]0xFEFF)
+            $dependency = $nuspec.SelectSingleNode("//*[local-name()='dependency' and @id='$($case.Id)']")
+            $dependency.SetAttribute('version', $case.Version)
+            Set-ZipEntryBytes -Archive $archive -Name $name -Bytes ([System.Text.Encoding]::UTF8.GetBytes($nuspec.OuterXml))
+        }
+    }
 
     Assert-PackageGateRejectsMutation -PackagePath $PackagePath -CaseName 'missing-core-properties' -Mutate {
         param($archive)

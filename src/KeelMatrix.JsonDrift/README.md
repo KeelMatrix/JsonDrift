@@ -17,6 +17,9 @@ Set-Location JsonDriftExample
 dotnet add package KeelMatrix.JsonDrift --version 0.1.1
 ```
 
+The `net8.0` package requires `System.Text.Json` 10.0.16 or later and
+`KeelMatrix.Telemetry` in the range `[0.1.1, 0.2.0)`. The analyzer and SourceLink packages are build-only.
+
 ## Quick Start
 
 Save the following complete program as `Program.cs`. It includes the DTOs, imports, and source-generated
@@ -191,7 +194,7 @@ future,
 oversized, and over-depth documents are rejected. Canonical bytes are UTF-8 without a BOM, LF-terminated,
 stable in ordering, and contain no timestamps or host paths.
 
-The validation gate inventories all 30 public `JsonSerializerOptions` properties from the loaded pinned
+The validation gate inventories all 30 public `JsonSerializerOptions` properties from the loaded
 `System.Text.Json` assembly. Contract-bearing options are recorded in the canonical options object, resolver
 and converter properties are projected into effective metadata facts, formatting/buffering/mutability settings
 are explicitly outside the `ReaderBackward` contract, and unmeasured non-default settings fail closed. The

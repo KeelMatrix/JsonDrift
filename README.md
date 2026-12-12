@@ -6,13 +6,17 @@ KeelMatrix.JsonDrift extracts a deterministic, versioned description of an effec
 
 ## Install
 
-Create a `net8.0` console project and install the package:
+This example requires a package source that contains JsonDrift 0.1.1. Create a `net8.0` console project
+and install that version.
 
 ```pwsh
 dotnet new console --framework net8.0 --name JsonDriftExample
 Set-Location JsonDriftExample
 dotnet add package KeelMatrix.JsonDrift --version 0.1.1
 ```
+
+The `net8.0` package requires `System.Text.Json` 10.0.16 or later and
+`KeelMatrix.Telemetry` in the range `[0.1.1, 0.2.0)`. The analyzer and SourceLink packages are build-only.
 
 ## Quick Start
 
@@ -213,10 +217,6 @@ against an accepted baseline, JsonDrift calls the shared `KeelMatrix.Telemetry` 
 heartbeat signals; baseline creation alone is not an activation. JsonDrift sends no product-specific comparison
 payload. The shared client owns opt-out handling, event cadence and deduplication, identity, delivery, and
 best-effort failure handling. See [PRIVACY.md](PRIVACY.md) for the JsonDrift-specific boundary and shared policy.
-
-The runtime dependency graph is intentionally small: `System.Text.Json` `10.0.16` and
-`KeelMatrix.Telemetry` `[0.1.1]`. The analyzer and SourceLink packages are build-only dependencies and do not
-flow to consumers.
 
 After an intentional contract change, replace the committed baseline explicitly with
 `JsonBaseline.Update(contract, path, overwrite: true)`. Normal comparisons never rewrite the baseline.

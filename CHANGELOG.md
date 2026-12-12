@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
+- Require `System.Text.Json` 10.0.16 or later on .NET 8 and allow `KeelMatrix.Telemetry` patch versions in `[0.1.1, 0.2.0)` so applications can share a compatible version.
 - Delegate telemetry opt-out, event cadence and deduplication, delivery, and failure handling to the shared client while keeping the real-comparison eligibility gate.
 
 ## [0.1.0] - 2026-09-25
