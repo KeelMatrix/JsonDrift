@@ -6,10 +6,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-13
+
 ### Changed
 
-- Require `System.Text.Json` 10.0.16 or later on .NET 8 and allow `KeelMatrix.Telemetry` patch versions in `[0.1.1, 0.2.0)` so applications can share a compatible version.
-- Delegate telemetry opt-out, event cadence and deduplication, delivery, and failure handling to the shared client while keeping the real-comparison eligibility gate.
+- The `net8.0` package raises the minimum `System.Text.Json` version from 10.0.12 to 10.0.16.
+- JsonDrift now accepts `KeelMatrix.Telemetry` versions in `[0.1.1, 0.2.0)`, allowing applications to share a compatible patch with other packages.
+- After each baseline comparison, JsonDrift requests activation and heartbeat signals directly from `KeelMatrix.Telemetry`, which applies the [shared opt-out and delivery rules](PRIVACY.md#controls-and-failure-handling).
 
 ## [0.1.0] - 2026-09-25
 
